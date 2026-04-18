@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Portal do Trabalhador</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Playfair Display, Oswald, Georgia, Times, 'Times New Roman', serif, sans-serif;
+            background: linear-gradient(135deg, #8B0000, #e20404);
+            color: #ffdc17;
+        }
+
+        /* LOGIN */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #FFD700;
+            width: 320px;
+            text-align: center;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background-color: #FFD700;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ffcc00;
+        }
+
+        .erro {
+            color: red;
+            display: none;
+        }
+
+        /* HOME */
+        .home {
+            display: none;
+            padding: 20px;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 0 10px #dbbc09;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+
+    <div class="login-container" id="login">
+        <div class="container">
+            <h2>☭Portal do Trabalhador☭</h2>
+
+            ```
+            <form onsubmit="validarLogin(event)">
+                <input type="text" id="usuario" placeholder="Usuário" required>
+                <input type="password" id="senha" placeholder="Senha" required>
+                <button type="submit">Pode entra camarada!</button>
+                <div class="erro" id="erro">Saia daqui capitalista</div>
+            </form>
+        </div>
+        ```
+
+    </div>
+
+    <!-- HOME -->
+
+    <div class="home" id="home">
+        <h1 class="titulo">Líderes Históricos</h1>
+
+        ```
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Karl_Marx_001.jpg">
+                <h3>Karl Marx</h3>
+                <p>Filósofo e economista alemão, criador das bases do comunismo científico e autor de "O Capital".</p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Lenin_in_1920.jpg">
+                <h3>Lênin</h3>
+                <p>Líder da Revolução Russa de 1917, responsável pela criação da União Soviética.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Joseph_Stalin_1942.jpg">
+                <h3>Stalin</h3>
+                <p>Governante da União Soviética após Lênin, conhecido por industrialização rápida e regime autoritário.
+                </p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Mao_Zedong_portrait.jpg">
+                <h3>Mao Tsé-Tung</h3>
+                <p>Líder da Revolução Chinesa e fundador da República Popular da China.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Angela_Davis_1974.jpg">
+                <h3>Angela Davis</h3>
+                <p>Ativista política e professora, conhecida pela luta pelos direitos civis e justiça social.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Che_Guevara.jpg">
+                <h3>Che Guevara</h3>
+                <p>Revolucionário argentino-cubano, símbolo internacional de luta contra desigualdades.</p>
+            </div>
+
+        </div>
+        ```
+
+    </div>
+
+    <script>
+        function validarLogin(event) {
+            event.preventDefault();
+
+            const usuario = document.getElementById("usuario").value;
+            const senha = document.getElementById("senha").value;
+
+            if (usuario === "Che guevara" && senha === "vivaaocomunismo") {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("home").style.display = "block";
+            } else {
+                document.getElementById("erro").style.display = "block";
+            }
+        }
+    </script src=".script.js"></script>
+
+</body>
+
+</html>
